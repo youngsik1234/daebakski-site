@@ -64,10 +64,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .mpanel .tels{display:grid;gap:8px;margin-top:22px}.mpanel .tels a{border:0;font-size:16px;color:var(--gold2);padding:4px 0}
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:640px;max-height:980px;color:#fff;background:var(--night);overflow:hidden}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fade 18s infinite}
-.slides img:nth-child(1){opacity:1;animation-delay:0s}.slides img:nth-child(2){animation-delay:6s}.slides img:nth-child(3){animation-delay:12s}
-@keyframes fade{0%{opacity:0;transform:scale(1.06)}6%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1)}100%{opacity:0}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,16,32,.55),rgba(27,16,32,.15) 35%,rgba(27,16,32,.55) 65%,rgba(27,16,32,.95)),linear-gradient(90deg,rgba(27,16,32,.55),rgba(27,16,32,0) 60%)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform;animation:fade 28s infinite,kb1 28s infinite}
+.slides img:nth-child(1){opacity:1;animation-delay:0s}
+.slides img:nth-child(2){animation-name:fade,kb2;animation-delay:7s}
+.slides img:nth-child(3){animation-name:fade,kb3;animation-delay:14s}
+.slides img:nth-child(4){animation-name:fade,kb4;animation-delay:21s}
+@keyframes fade{0%{opacity:0}5%{opacity:1}25%{opacity:1}31%{opacity:0}100%{opacity:0}}
+@keyframes kb1{0%{transform:scale(1.14) translateY(2%)}31%{transform:scale(1.02) translateY(0)}100%{transform:scale(1.02)}}
+@keyframes kb2{0%{transform:scale(1.12) translateX(3%)}31%{transform:scale(1.04) translateX(-2%)}100%{transform:scale(1.04)}}
+@keyframes kb3{0%{transform:scale(1.03)}31%{transform:scale(1.15)}100%{transform:scale(1.15)}}
+@keyframes kb4{0%{transform:scale(1.12) translateX(-3%)}31%{transform:scale(1.03) translateX(1%)}100%{transform:scale(1.03)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 120% 80% at 50% 45%,rgba(0,0,0,0) 40%,rgba(10,4,14,.55) 100%),linear-gradient(180deg,rgba(75,30,90,.18),rgba(201,168,106,.06))}
+.hbar{position:absolute;z-index:3;right:var(--pad);bottom:clamp(44px,8vh,96px);display:flex;gap:6px}
+.hbar i{position:relative;width:38px;height:2px;background:rgba(255,255,255,.28);overflow:hidden;border-radius:2px}
+.hbar i::after{content:"";position:absolute;inset:0;background:var(--gold2);transform:scaleX(0);transform-origin:left;animation:bar 28s linear infinite}
+.hbar i:nth-child(2)::after{animation-delay:7s}.hbar i:nth-child(3)::after{animation-delay:14s}.hbar i:nth-child(4)::after{animation-delay:21s}
+@keyframes bar{0%{transform:scaleX(0)}25%{transform:scaleX(1)}25.2%{transform:scaleX(0)}100%{transform:scaleX(0)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(27,16,32,.55),rgba(27,16,32,.15) 35%,rgba(27,16,32,.55) 65%,rgba(27,16,32,.95)),linear-gradient(90deg,rgba(27,16,32,.55),rgba(27,16,32,0) 60%)}
 .hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(44px,8vh,96px)}
 .badge{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border:1px solid rgba(226,200,147,.6);border-radius:999px;color:var(--gold2);font-size:13px;font-weight:700;margin-bottom:22px;background:rgba(27,16,32,.35)}
 .hero h1{font-size:clamp(40px,6.4vw,86px);line-height:1.12}
@@ -240,6 +253,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .hbtn{min-height:38px;padding:0 12px;font-size:13px}
 .hd:has(.mmenu[open]){background:var(--night);color:#fff;box-shadow:none}
 .hero{min-height:600px}.hero .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.hbar{bottom:calc(84px + env(safe-area-inset-bottom));right:auto;left:var(--pad)}.hbar i{width:28px}
 .hero h1{font-size:36px}.hero p{font-size:15.5px;margin:14px 0 22px}.hcta .btn{flex:1;padding:0 10px}
 .band{padding:70px 0}h2{font-size:28px}.lead{font-size:15.5px}
 .strip .wrap{font-size:14px;gap:12px 10px}
@@ -257,7 +271,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:58px;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
 .mbar a.g{background:var(--gold);color:var(--night)}
 body{padding-bottom:58px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slides img{animation:none}.slides img:not(:first-child){display:none}.js .rv{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slides img{animation:none}.hbar{display:none}.slides img:not(:first-child){display:none}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -271,7 +285,7 @@ body{padding-bottom:58px}}
 </div></header>
 
 <section class="hero" id="top">
-<div class="slides" aria-hidden="true"><img src="img/hero1.webp" alt="" width="1600" height="1348" fetchpriority="high" style="object-position:50% 22%"><img src="img/hero2.webp" alt="" width="1600" height="2133" style="object-position:50% 40%"><img src="img/hero3.webp" alt="" width="1600" height="2272" style="object-position:50% 50%"></div>
+<div class="slides" aria-hidden="true"><img src="img/hv_night.webp" alt="" width="1800" height="2400" fetchpriority="high" style="object-position:55% 42%"><img src="img/hv_in.webp" alt="" width="1600" height="927" style="object-position:50% 60%"><img src="img/hv_helmet.webp" alt="" width="1800" height="1440" style="object-position:50% 55%"><img src="img/hv_day.webp" alt="" width="1600" height="2074" style="object-position:50% 40%"></div><div class="hbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
 <span class="badge">무주스키장 입구 · 무주 최대 규모 렌탈샵</span>
 <h1>가장 많은 장비와 의류,<br><em>프리미엄 렌탈</em>은 대박스키</h1>
@@ -319,7 +333,8 @@ body{padding-bottom:58px}}
 
 <section class="band ivory" id="wear"><div class="wrap">
 <div class="head2 rv"><div><p class="en">Wear Rental</p><h2>100% 신상 의류,<br>명품 스키복 CARVE 입고</h2></div><p class="lead" style="margin:0">한 타임을 입어도 남들과 다른 유니크함. 스키·스노보드 전문 브랜드 렌탈 의류로, 기존 저가 렌탈 의류와 비교를 거부해요.</p></div>
-<div class="scroller sq rv" tabindex="0" aria-label="렌탈 의류 사진, 옆으로 넘겨 보세요" data-sc><img src="img/c064.webp" alt="대박스키 신상 렌탈 의류 1" loading=lazy decoding="async" width="760" height="750"><img src="img/c065.webp" alt="대박스키 신상 렌탈 의류 2" loading=lazy decoding="async" width="760" height="750"><img src="img/c066.webp" alt="대박스키 신상 렌탈 의류 3" loading=lazy decoding="async" width="760" height="750"><img src="img/c067.webp" alt="대박스키 신상 렌탈 의류 4" loading=lazy decoding="async" width="760" height="750"><img src="img/c069.webp" alt="대박스키 신상 렌탈 의류 5" loading=lazy decoding="async" width="760" height="750"><img src="img/c070.webp" alt="대박스키 신상 렌탈 의류 6" loading=lazy decoding="async" width="760" height="750"><img src="img/c063.webp" alt="대박스키 신상 렌탈 의류 7" loading=lazy decoding="async" width="760" height="750"><img src="img/c090.webp" alt="대박스키 신상 렌탈 의류 8" loading=lazy decoding="async" width="760" height="750"><img src="img/c091.webp" alt="대박스키 신상 렌탈 의류 9" loading=lazy decoding="async" width="760" height="750"><img src="img/c092.webp" alt="대박스키 신상 렌탈 의류 10" loading=lazy decoding="async" width="760" height="750"></div>
+<h3 class="sub3 rv">INSTAY 보드복 컬렉션</h3>
+<div class="scroller sq rv" tabindex="0" aria-label="INSTAY 보드복 사진, 옆으로 넘겨 보세요" data-sc><img src="img/c064.webp" alt="대박스키 신상 렌탈 의류 1" loading=lazy decoding="async" width="760" height="750"><img src="img/c065.webp" alt="대박스키 신상 렌탈 의류 2" loading=lazy decoding="async" width="760" height="750"><img src="img/c066.webp" alt="대박스키 신상 렌탈 의류 3" loading=lazy decoding="async" width="760" height="750"><img src="img/c067.webp" alt="대박스키 신상 렌탈 의류 4" loading=lazy decoding="async" width="760" height="750"><img src="img/c069.webp" alt="대박스키 신상 렌탈 의류 5" loading=lazy decoding="async" width="760" height="750"><img src="img/c070.webp" alt="대박스키 신상 렌탈 의류 6" loading=lazy decoding="async" width="760" height="750"><img src="img/c063.webp" alt="대박스키 신상 렌탈 의류 7" loading=lazy decoding="async" width="760" height="750"><img src="img/c090.webp" alt="대박스키 신상 렌탈 의류 8" loading=lazy decoding="async" width="760" height="750"><img src="img/c091.webp" alt="대박스키 신상 렌탈 의류 9" loading=lazy decoding="async" width="760" height="750"><img src="img/c092.webp" alt="대박스키 신상 렌탈 의류 10" loading=lazy decoding="async" width="760" height="750"></div>
 <div class="ctrl" data-for="1"><button type="button" aria-label="이전 사진">‹</button><button type="button" aria-label="다음 사진">›</button></div>
 <h3 class="sub3 rv">CARVE 스키복 컬렉션</h3>
 <div class="prods p5 rv"><figure class="pc"><img src="img/c081.webp" alt="카브 스키 자켓" loading=lazy decoding="async" width="1000" height="1000"><figcaption>카브 스키 자켓</figcaption></figure><figure class="pc"><img src="img/c082.webp" alt="카브 스키 팬츠" loading=lazy decoding="async" width="1000" height="1000"><figcaption>카브 스키 팬츠</figcaption></figure><figure class="pc"><img src="img/c083.webp" alt="카브 자켓 · 팬츠" loading=lazy decoding="async" width="1000" height="1000"><figcaption>카브 자켓 · 팬츠</figcaption></figure><figure class="pc"><img src="img/c084.webp" alt="카브 자켓 · 빕팬츠" loading=lazy decoding="async" width="1000" height="1000"><figcaption>카브 자켓 · 빕팬츠</figcaption></figure><figure class="pc"><img src="img/c085.webp" alt="카브 자켓" loading=lazy decoding="async" width="1000" height="1000"><figcaption>카브 자켓</figcaption></figure></div>
@@ -330,14 +345,14 @@ body{padding-bottom:58px}}
 
 <section class="band dark" id="lesson"><div class="wrap">
 <div class="lhero">
-<div class="rv"><p class="en">The One · Premium Ski School</p><h2>무주 스키보드 강습센터<br>더원 THE ONE</h2>
+<div class="rv"><p class="en">Daebak Ski School · Premium</p><h2>무주 스키보드 강습센터<br>무주대박스키스쿨</h2>
 <p class="lead">실력으로 승부하고, 후기로 인정받겠습니다. 오랫동안 직접 슬로프에서 가르치며 샵을 운영하던 사장님이 답답해서 직접 강습센터를 열었어요. 실제 강습 영상과 후기 사진으로 그대로 보여드려요.</p>
-<p class="quote" style="margin-top:28px">"레슨을 받을 수는 있으나,<br>아무나 배울 수는 없는 곳" <em>— 무주 The One의 가치</em></p></div>
+<p class="quote" style="margin-top:28px">"레슨을 받을 수는 있으나,<br>아무나 배울 수는 없는 곳" <em>— 무주대박스키스쿨의 가치</em></p></div>
 <div class="lgrid rv"><img src="img/lesson1.webp" alt="대박스키 강습 사진 1" loading=lazy decoding="async" width="385" height="432"><img src="img/lesson2.webp" alt="대박스키 강습 사진 2" loading=lazy decoding="async" width="385" height="432"><img src="img/lesson3.webp" alt="대박스키 강습 사진 3" loading=lazy decoding="async" width="385" height="432"><img src="img/lesson4.webp" alt="대박스키 강습 사진 4" loading=lazy decoding="async" width="385" height="432"><img src="img/lesson5.webp" alt="대박스키 강습 사진 5" loading=lazy decoding="async" width="385" height="432"><img src="img/lesson6.webp" alt="대박스키 강습 사진 6" loading=lazy decoding="async" width="385" height="432"></div>
 </div>
 <div class="vs rv">
 <div class="old"><h3>기존 강습센터</h3><ul><li>전화로 대부분의 업무 처리</li><li>일단 믿고 맡기라는 주먹구구식 운영</li><li>예약금만 받고 지출 증빙은 현금만</li></ul></div>
-<div class="new"><h3>무주스키스쿨 더원</h3><ul><li>눈으로 보고 믿을 수 있는 신뢰</li><li>사전 이론 강습 + 실기 영상 분석</li><li>주니어스키 기술등급 발급 자격 보유</li></ul></div>
+<div class="new"><h3>무주대박스키스쿨</h3><ul><li>눈으로 보고 믿을 수 있는 신뢰</li><li>사전 이론 강습 + 실기 영상 분석</li><li>주니어스키 기술등급 발급 자격 보유</li></ul></div>
 </div>
 <div class="prog rv">
 <div class="pg"><b>+ 사전 이론 강습</b><h3>이론 강습의 중요성</h3><p>이해하고 따라 하면 효과가 두 배예요.</p></div>
@@ -424,7 +439,7 @@ body{padding-bottom:58px}}
 
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="#top"><b>DAEBAK<i>.</i>SKI</b><span>무주 대박스키샵</span></a><p>전북특별자치도 무주군 설천면 만선로 52 (심곡리 571)</p><p>TEL <a href="tel:0633220224">063-322-0224</a> · <a href="tel:01088585476">010-8858-5476</a></p></div>
-<div><p>상호 대박스키샵 · 대표 함형인</p><p>사업자등록번호 418-07-67104 · 통신판매업 제2014-4740071-30-2-00051</p><p>예약금 계좌 농협 352-0485-1492-13 (예금주 함형인)</p><p style="opacity:.55;margin-top:8px">대박스키샵 시안 3 · 11월 29일</p></div>
+<div><p>상호 대박스키샵 · 대표 함형인</p><p>사업자등록번호 418-07-67104 · 통신판매업 제2014-4740071-30-2-00051</p><p>예약금 계좌 농협 352-0485-1492-13 (예금주 함형인)</p><p style="opacity:.55;margin-top:8px">대박스키샵 시안 4 · 11월 29일</p></div>
 </div></footer>
 
 <nav class="mbar" aria-label="빠른 연락"><a href="tel:0633220224"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화</a><a class="g" href="#calc"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>실시간 견적</a><a href="https://pcmap.place.naver.com/place/1772096394/ticket?from=map&fromPanelNum=1&x=127.75519186005359&y=35.90847083262847&timestamp=202311291421" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M7 6h3.6l3.4 5.2V6H17v12h-3.6L10 12.8V18H7z" fill="#fff"/></svg>네이버 예약</a></nav>
