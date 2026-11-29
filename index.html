@@ -64,11 +64,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .mpanel .tels{display:grid;gap:8px;margin-top:22px}.mpanel .tels a{border:0;font-size:16px;color:var(--gold2);padding:4px 0}
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:640px;max-height:980px;color:#fff;background:var(--night);overflow:hidden}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform;animation:fade 16s infinite,kb2 16s infinite}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform;animation:fade 16s infinite,kb3 16s infinite}
 .slides img:nth-child(1){opacity:1;animation-delay:0s}
-.slides img:nth-child(2){animation-name:fade,kb3;animation-delay:8s}
+.slides img:nth-child(2){animation-name:fade,kb2;animation-delay:8s}
 @keyframes fade{0%{opacity:0}9%{opacity:1}50%{opacity:1}59%{opacity:0}100%{opacity:0}}
-@keyframes kb2{0%{transform:scale(1.14) translateX(3%)}59%{transform:scale(1.03) translateX(-2%)}100%{transform:scale(1.03)}}
+@keyframes kb2{0%{transform:scale(1.06) translateX(1.5%)}59%{transform:scale(1) translateX(-1%)}100%{transform:scale(1)}}
 @keyframes kb3{0%{transform:scale(1.03)}59%{transform:scale(1.16)}100%{transform:scale(1.16)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 120% 80% at 50% 45%,rgba(0,0,0,0) 40%,rgba(10,4,14,.55) 100%),linear-gradient(180deg,rgba(75,30,90,.18),rgba(201,168,106,.06))}
 .hbar{position:absolute;z-index:3;right:var(--pad);bottom:clamp(44px,8vh,96px);display:flex;gap:6px}
@@ -281,7 +281,7 @@ body{padding-bottom:58px}}
 </div></header>
 
 <section class="hero" id="top">
-<div class="slides" aria-hidden="true"><img src="img/hv_in.webp" alt="" width="1600" height="927" fetchpriority="high" style="object-position:50% 60%"><img src="img/hv_helmet.webp" alt="" width="1800" height="1440" style="object-position:50% 55%"></div><div class="hbar" aria-hidden="true"><i></i><i></i></div>
+<div class="slides" aria-hidden="true"><img src="img/hv_helmet.webp" alt="" width="1800" height="1440" fetchpriority="high" style="object-position:50% 55%"><img src="img/hv_in.webp" alt="" width="2400" height="1390" style="object-position:72% 55%"></div><div class="hbar" aria-hidden="true"><i></i><i></i></div>
 <div class="wrap">
 <span class="badge">무주스키장 입구 · 무주 최대 규모 렌탈샵</span>
 <h1>가장 많은 장비와 의류,<br><em>프리미엄 렌탈</em>은 대박스키</h1>
@@ -435,7 +435,7 @@ body{padding-bottom:58px}}
 
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="#top"><b>DAEBAK<i>.</i>SKI</b><span>무주 대박스키샵</span></a><p>전북특별자치도 무주군 설천면 만선로 52 (심곡리 571)</p><p>TEL <a href="tel:0633220224">063-322-0224</a> · <a href="tel:01088585476">010-8858-5476</a></p></div>
-<div><p>상호 대박스키샵 · 대표 함형인</p><p>사업자등록번호 418-07-67104 · 통신판매업 제2014-4740071-30-2-00051</p><p>입금 계좌 농협 352-0485-1492-13 (예금주 함형인)</p><p style="opacity:.55;margin-top:8px">대박스키샵 시안 5 · 11월 29일</p></div>
+<div><p>상호 대박스키샵 · 대표 함형인</p><p>사업자등록번호 418-07-67104 · 통신판매업 제2014-4740071-30-2-00051</p><p>입금 계좌 농협 352-0485-1492-13 (예금주 함형인)</p><p style="opacity:.55;margin-top:8px">대박스키샵 시안 6 · 11월 29일</p></div>
 </div></footer>
 
 <nav class="mbar" aria-label="빠른 연락"><a href="tel:0633220224"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화</a><a class="g" href="#calc"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>실시간 견적</a><a href="https://pcmap.place.naver.com/place/1772096394/ticket?from=map&fromPanelNum=1&x=127.75519186005359&y=35.90847083262847&timestamp=202311291421" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M7 6h3.6l3.4 5.2V6H17v12h-3.6L10 12.8V18H7z" fill="#fff"/></svg>네이버 예약</a></nav>
