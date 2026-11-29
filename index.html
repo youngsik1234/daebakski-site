@@ -64,22 +64,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .mpanel .tels{display:grid;gap:8px;margin-top:22px}.mpanel .tels a{border:0;font-size:16px;color:var(--gold2);padding:4px 0}
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:640px;max-height:980px;color:#fff;background:var(--night);overflow:hidden}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform;animation:fade 28s infinite,kb1 28s infinite}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform;animation:fade 16s infinite,kb2 16s infinite}
 .slides img:nth-child(1){opacity:1;animation-delay:0s}
-.slides img:nth-child(2){animation-name:fade,kb2;animation-delay:7s}
-.slides img:nth-child(3){animation-name:fade,kb3;animation-delay:14s}
-.slides img:nth-child(4){animation-name:fade,kb4;animation-delay:21s}
-@keyframes fade{0%{opacity:0}5%{opacity:1}25%{opacity:1}31%{opacity:0}100%{opacity:0}}
-@keyframes kb1{0%{transform:scale(1.14) translateY(2%)}31%{transform:scale(1.02) translateY(0)}100%{transform:scale(1.02)}}
-@keyframes kb2{0%{transform:scale(1.12) translateX(3%)}31%{transform:scale(1.04) translateX(-2%)}100%{transform:scale(1.04)}}
-@keyframes kb3{0%{transform:scale(1.03)}31%{transform:scale(1.15)}100%{transform:scale(1.15)}}
-@keyframes kb4{0%{transform:scale(1.12) translateX(-3%)}31%{transform:scale(1.03) translateX(1%)}100%{transform:scale(1.03)}}
+.slides img:nth-child(2){animation-name:fade,kb3;animation-delay:8s}
+@keyframes fade{0%{opacity:0}9%{opacity:1}50%{opacity:1}59%{opacity:0}100%{opacity:0}}
+@keyframes kb2{0%{transform:scale(1.14) translateX(3%)}59%{transform:scale(1.03) translateX(-2%)}100%{transform:scale(1.03)}}
+@keyframes kb3{0%{transform:scale(1.03)}59%{transform:scale(1.16)}100%{transform:scale(1.16)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 120% 80% at 50% 45%,rgba(0,0,0,0) 40%,rgba(10,4,14,.55) 100%),linear-gradient(180deg,rgba(75,30,90,.18),rgba(201,168,106,.06))}
 .hbar{position:absolute;z-index:3;right:var(--pad);bottom:clamp(44px,8vh,96px);display:flex;gap:6px}
 .hbar i{position:relative;width:38px;height:2px;background:rgba(255,255,255,.28);overflow:hidden;border-radius:2px}
-.hbar i::after{content:"";position:absolute;inset:0;background:var(--gold2);transform:scaleX(0);transform-origin:left;animation:bar 28s linear infinite}
-.hbar i:nth-child(2)::after{animation-delay:7s}.hbar i:nth-child(3)::after{animation-delay:14s}.hbar i:nth-child(4)::after{animation-delay:21s}
-@keyframes bar{0%{transform:scaleX(0)}25%{transform:scaleX(1)}25.2%{transform:scaleX(0)}100%{transform:scaleX(0)}}
+.hbar i::after{content:"";position:absolute;inset:0;background:var(--gold2);transform:scaleX(0);transform-origin:left;animation:bar 16s linear infinite}
+.hbar i:nth-child(2)::after{animation-delay:8s}
+@keyframes bar{0%{transform:scaleX(0)}50%{transform:scaleX(1)}50.2%{transform:scaleX(0)}100%{transform:scaleX(0)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(27,16,32,.55),rgba(27,16,32,.15) 35%,rgba(27,16,32,.55) 65%,rgba(27,16,32,.95)),linear-gradient(90deg,rgba(27,16,32,.55),rgba(27,16,32,0) 60%)}
 .hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(44px,8vh,96px)}
 .badge{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border:1px solid rgba(226,200,147,.6);border-radius:999px;color:var(--gold2);font-size:13px;font-weight:700;margin-bottom:22px;background:rgba(27,16,32,.35)}
@@ -285,7 +281,7 @@ body{padding-bottom:58px}}
 </div></header>
 
 <section class="hero" id="top">
-<div class="slides" aria-hidden="true"><img src="img/hv_night.webp" alt="" width="1800" height="2400" fetchpriority="high" style="object-position:55% 42%"><img src="img/hv_in.webp" alt="" width="1600" height="927" style="object-position:50% 60%"><img src="img/hv_helmet.webp" alt="" width="1800" height="1440" style="object-position:50% 55%"><img src="img/hv_day.webp" alt="" width="1600" height="2074" style="object-position:50% 40%"></div><div class="hbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="slides" aria-hidden="true"><img src="img/hv_in.webp" alt="" width="1600" height="927" fetchpriority="high" style="object-position:50% 60%"><img src="img/hv_helmet.webp" alt="" width="1800" height="1440" style="object-position:50% 55%"></div><div class="hbar" aria-hidden="true"><i></i><i></i></div>
 <div class="wrap">
 <span class="badge">무주스키장 입구 · 무주 최대 규모 렌탈샵</span>
 <h1>가장 많은 장비와 의류,<br><em>프리미엄 렌탈</em>은 대박스키</h1>
@@ -298,7 +294,7 @@ body{padding-bottom:58px}}
 <div><span>매장 전화</span><a href="tel:0633220224">063-322-0224</a></div>
 <div><span>휴대폰 · 문자</span><a href="tel:01088585476">010-8858-5476</a></div>
 <div><span>위치</span>무주스키장 입구 · 만선로 52</div>
-<div><span>예약금</span>팀당 50,000원</div>
+<div><span>예약</span>문자 · 전화 · 네이버 예약</div>
 </div></div>
 
 <section class="band" id="about"><div class="wrap about">
@@ -365,8 +361,8 @@ body{padding-bottom:58px}}
 <div><h3>검증된 강사진</h3><p>한국스키장경영협회 강사 자격 보유</p></div>
 <div><h3>제대로 된 보험</h3><p>강사진뿐 아니라 강습생까지 적용되는 보험 가입</p></div>
 </div>
-<h3 class="sub3 rv" style="color:#fff">실제 강습 영상</h3>
-<div class="vids rv"><a class="vd" href="https://www.youtube.com/watch?v=Ax73ZB3pqRU" target="_blank" rel="noopener"><img src="img/lesson1.webp" alt="강습 영상 1" loading=lazy decoding="async" width="385" height="432"><span><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="1.5"/><path d="M22 17l15 10-15 10z" fill="#fff"/></svg></span><em>강습 영상 1</em></a><a class="vd" href="https://www.youtube.com/watch?v=xGNAjpWts3g" target="_blank" rel="noopener"><img src="img/lesson3.webp" alt="강습 영상 2" loading=lazy decoding="async" width="385" height="432"><span><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="1.5"/><path d="M22 17l15 10-15 10z" fill="#fff"/></svg></span><em>강습 영상 2</em></a><a class="vd" href="https://www.youtube.com/watch?v=PoGQbx4Y3ro" target="_blank" rel="noopener"><img src="img/lesson5.webp" alt="강습 영상 3" loading=lazy decoding="async" width="385" height="432"><span><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="1.5"/><path d="M22 17l15 10-15 10z" fill="#fff"/></svg></span><em>강습 영상 3</em></a><a class="vd" href="https://www.youtube.com/watch?v=p_J8kn2rkRA" target="_blank" rel="noopener"><img src="img/lesson6.webp" alt="강습 영상 4" loading=lazy decoding="async" width="385" height="432"><span><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="1.5"/><path d="M22 17l15 10-15 10z" fill="#fff"/></svg></span><em>강습 영상 4</em></a></div>
+<h3 class="sub3 rv" style="color:#fff">대박스키 영상</h3>
+<div class="vids rv"><a class="vd" href="https://www.youtube.com/watch?v=Ax73ZB3pqRU" target="_blank" rel="noopener"><img src="img/lesson1.webp" alt="대박스키 영상 1" loading=lazy decoding="async" width="385" height="432"><span><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="1.5"/><path d="M22 17l15 10-15 10z" fill="#fff"/></svg></span><em>영상 1</em></a><a class="vd" href="https://www.youtube.com/watch?v=xGNAjpWts3g" target="_blank" rel="noopener"><img src="img/lesson3.webp" alt="대박스키 영상 2" loading=lazy decoding="async" width="385" height="432"><span><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="1.5"/><path d="M22 17l15 10-15 10z" fill="#fff"/></svg></span><em>영상 2</em></a><a class="vd" href="https://www.youtube.com/watch?v=PoGQbx4Y3ro" target="_blank" rel="noopener"><img src="img/lesson5.webp" alt="대박스키 영상 3" loading=lazy decoding="async" width="385" height="432"><span><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="1.5"/><path d="M22 17l15 10-15 10z" fill="#fff"/></svg></span><em>영상 3</em></a><a class="vd" href="https://www.youtube.com/watch?v=p_J8kn2rkRA" target="_blank" rel="noopener"><img src="img/lesson6.webp" alt="대박스키 영상 4" loading=lazy decoding="async" width="385" height="432"><span><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="1.5"/><path d="M22 17l15 10-15 10z" fill="#fff"/></svg></span><em>영상 4</em></a></div>
 </div></section>
 
 <section class="band" id="price"><div class="wrap">
@@ -401,18 +397,18 @@ body{padding-bottom:58px}}
 </div>
 <aside class="sum" aria-live="polite"><p class="en" style="margin:0">Total</p><div class="tot" id="tot">0원</div><ul id="lines"><li><span>항목을 골라 주세요</span><span></span></li></ul>
 <div class="acts"><a class="btn gold" id="smsbtn" href="sms:01088585476"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>이 견적으로 문자 예약</a><a class="btn nv" href="https://pcmap.place.naver.com/place/1772096394/ticket?from=map&fromPanelNum=1&x=127.75519186005359&y=35.90847083262847&timestamp=202311291421" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M7 6h3.6l3.4 5.2V6H17v12h-3.6L10 12.8V18H7z" fill="#fff"/></svg>네이버 예약 · 결제</a><a class="btn line" href="tel:0633220224" style="color:#fff"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화로 예약</a></div>
-<p>홈페이지 요금으로 계산한 예상 금액이에요. 예약금 50,000원(팀 기준)을 입금하시면 확정 문자를 보내드려요.</p></aside>
+<p>홈페이지 요금으로 계산한 예상 금액이에요. 정확한 금액은 예약할 때 안내해 드려요.</p></aside>
 </div>
 </div></section>
 
 <section class="band" id="reserve"><div class="wrap">
-<div class="rv"><p class="en">Reservation</p><h2>초간단 예약 방법</h2><p class="lead">필요한 만큼 골라 실시간으로 견적을 내고, 원하는 방법으로 예약금만 결제하세요. 나머지는 매장에서 결제하면 끝이에요.</p></div>
+<div class="rv"><p class="en">Reservation</p><h2>초간단 예약 방법</h2><p class="lead">필요한 만큼 골라 실시간으로 견적을 내고, 문자 · 전화 · 네이버 중 편한 방법으로 예약하세요.</p></div>
 <div class="steps rv">
-<div class="stepc"><i>01 · 계좌이체</i><h3>문자 · 전화 예약</h3><p>이용 날짜와 인원, 견적 내용을 문자나 전화로 알려 주시고 예약금 50,000원을 예약자 이름으로 입금하시면 확인 문자를 보내드려요.</p><a class="btn pur" href="sms:01088585476"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>문자로 예약하기</a></div>
-<div class="stepc"><i>02 · 네이버페이</i><h3>네이버 예약하기</h3><p>네이버 예약 페이지에서 예약자 정보를 남기고 예약금 50,000원을 네이버페이로 결제해요.</p><a class="btn nv" href="https://pcmap.place.naver.com/place/1772096394/ticket?from=map&fromPanelNum=1&x=127.75519186005359&y=35.90847083262847&timestamp=202311291421" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M7 6h3.6l3.4 5.2V6H17v12h-3.6L10 12.8V18H7z" fill="#fff"/></svg>네이버 예약하기</a></div>
-<div class="stepc"><i>03 · 매장</i><h3>매장에서 나머지 결제</h3><p>예약하신 날 매장에 오셔서 장비와 의류를 받고 나머지 금액을 결제하면 끝이에요.</p><a class="btn line" href="tel:0633220224"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>063-322-0224</a></div>
+<div class="stepc"><i>01 · 문자 · 전화</i><h3>문자 · 전화 예약</h3><p>이용 날짜와 인원, 견적 내용을 문자나 전화로 알려 주시면 예약 확인 문자를 보내드려요.</p><a class="btn pur" href="sms:01088585476"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>문자로 예약하기</a></div>
+<div class="stepc"><i>02 · 네이버페이</i><h3>네이버 예약하기</h3><p>네이버 예약 페이지에서 예약자 정보를 남기고 네이버페이로 간편하게 결제해요.</p><a class="btn nv" href="https://pcmap.place.naver.com/place/1772096394/ticket?from=map&fromPanelNum=1&x=127.75519186005359&y=35.90847083262847&timestamp=202311291421" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M7 6h3.6l3.4 5.2V6H17v12h-3.6L10 12.8V18H7z" fill="#fff"/></svg>네이버 예약하기</a></div>
+<div class="stepc"><i>03 · 매장</i><h3>매장 방문</h3><p>예약하신 날 매장에 오셔서 장비와 의류를 받으면 끝이에요.</p><a class="btn line" href="tel:0633220224"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>063-322-0224</a></div>
 </div>
-<div class="bank rv"><span>예약금 입금 계좌</span>농협 352-0485-1492-13 (예금주 함형인)</div>
+<div class="bank rv"><span>입금 계좌</span>농협 352-0485-1492-13 (예금주 함형인)</div>
 <div class="rules rv">
 <details><summary>분실 및 파손 규정</summary><div class="in"><div><h4>장비</h4><ul><li><span>스키 플레이트 분실</span><b>430,000원</b></li><li><span>보드 데크 분실</span><b>320,000원</b></li><li><span>숏스키 분실</span><b>420,000원</b></li><li><span>스키에이트 분실</span><b>420,000원</b></li><li><span>해머보드 분실</span><b>550,000원</b></li><li><span>스키 바인딩 파손</span><b>190,000원</b></li><li><span>보드 바인딩 파손</span><b>180,000원</b></li><li><span>보드 나체 또는 스트랩 분실·파손</span><b>20,000원</b></li><li><span>스키 폴 분실·파손</span><b>30,000원</b></li><li><span>스키 부츠 분실·파손</span><b>290,000원</b></li><li><span>보드 부츠 분실·파손</span><b>270,000원</b></li></ul></div><div><h4>보호용품</h4><ul><li><span>바이저 분실·파손</span><b>80,000원</b></li><li><span>바이저 렌즈 스크래치·파손</span><b>30,000원</b></li><li><span>헬멧 분실·파손</span><b>40,000원</b></li><li><span>고글 분실·파손</span><b>60,000원</b></li><li><span>고글 렌즈 스크래치·파손</span><b>30,000원</b></li><li><span>보호대 분실·파손</span><b>50,000원</b></li></ul></div><div><h4>의류</h4><ul><li><span>음식물·진흙 등 오염으로 어려운 세탁이 필요한 경우</span><b>20,000원</b></li><li><span>기름때 등 세탁이 불가한 오염이 묻은 경우</span><b>30,000원</b></li><li><span>개인 부주의로 인한 터짐·찢어짐</span><b>20,000원</b></li></ul></div></div></details>
 <details><summary>부상 위험에 따른 주의사항</summary><div class="txt"><p style="margin:0 0 8px">장비를 빌리기 전에 기본 사용 방법과 스킬을 꼭 익혀 주세요.</p><p style="margin:0">스키장 슬로프에서 정상적인 장비를 착용한 뒤 일어난 사고나, 장비 사용 스킬이 부족해 생긴 사고는 책임지지 않습니다.</p></div></details>
@@ -439,7 +435,7 @@ body{padding-bottom:58px}}
 
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="#top"><b>DAEBAK<i>.</i>SKI</b><span>무주 대박스키샵</span></a><p>전북특별자치도 무주군 설천면 만선로 52 (심곡리 571)</p><p>TEL <a href="tel:0633220224">063-322-0224</a> · <a href="tel:01088585476">010-8858-5476</a></p></div>
-<div><p>상호 대박스키샵 · 대표 함형인</p><p>사업자등록번호 418-07-67104 · 통신판매업 제2014-4740071-30-2-00051</p><p>예약금 계좌 농협 352-0485-1492-13 (예금주 함형인)</p><p style="opacity:.55;margin-top:8px">대박스키샵 시안 4 · 11월 29일</p></div>
+<div><p>상호 대박스키샵 · 대표 함형인</p><p>사업자등록번호 418-07-67104 · 통신판매업 제2014-4740071-30-2-00051</p><p>입금 계좌 농협 352-0485-1492-13 (예금주 함형인)</p><p style="opacity:.55;margin-top:8px">대박스키샵 시안 5 · 11월 29일</p></div>
 </div></footer>
 
 <nav class="mbar" aria-label="빠른 연락"><a href="tel:0633220224"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화</a><a class="g" href="#calc"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>실시간 견적</a><a href="https://pcmap.place.naver.com/place/1772096394/ticket?from=map&fromPanelNum=1&x=127.75519186005359&y=35.90847083262847&timestamp=202311291421" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M7 6h3.6l3.4 5.2V6H17v12h-3.6L10 12.8V18H7z" fill="#fff"/></svg>네이버 예약</a></nav>
